@@ -1,0 +1,86 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "address": "Gerät"
+        }
+      },
+      "confirm": {
+        "title": "Sat-Antenne koppeln",
+        "description": "Home Assistant muss einmal mit der Antenne gekoppelt werden.\n\n1. Schließe die Teleco-App auf allen Handys.\n2. Geh zur Steuereinheit der Antenne oder zum Teleco-Fernseher.\n3. Bestätige hier. Danach hast du 3 Minuten Zeit, das Koppeln freizugeben.\n\nDie Schüssel bewegt sich dabei nicht."
+      },
+      "pairing_failed": {
+        "title": "Koppeln hat nicht geklappt",
+        "description": "Die Antenne hat das Koppeln nicht angenommen.\n\n- Ist die Teleco-App auf allen Handys geschlossen?\n- Ist der Home-Assistant-Rechner nah genug an der Steuereinheit?\n- Sind an der Antenne schon vier Geräte gekoppelt? Mehr passen laut Anleitung nicht.\n\nBestätige, um es noch einmal zu versuchen."
+      }
+    },
+    "progress": {
+      "pair": "**Jetzt das Koppeln an der Antenne freigeben:**\n\n- an der Steuereinheit kurz die Taste **BLUETOOTH** drücken\n- oder am Teleco-Fernseher in den Einstellungen der Sat-Antenne **Teleco BT** einschalten\n\nSobald es geklappt hat, geht es hier von selbst weiter."
+    },
+    "abort": {
+      "already_configured": "Die Antenne ist schon eingerichtet.",
+      "no_devices_found": "Keine Teleco-Antenne gefunden."
+    }
+  },
+  "device": {
+    "antenna": {
+      "name": "Sat-Antenne"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "unknown_state": "Unbekannt",
+          "ready": "Bereit",
+          "retracting": "Fährt ein",
+          "selecting": "Wählt Satellit",
+          "searching": "Sucht Satellit",
+          "found": "Satellit gefunden",
+          "not_found": "Satellit nicht gefunden",
+          "rotation_error": "Fehler Drehmotor",
+          "elevation_error": "Fehler Neigungsmotor",
+          "error": "Fehler",
+          "retracted": "Eingefahren",
+          "manual": "Handbetrieb",
+          "alarm": "Alarm",
+          "standby": "Standby",
+          "no_antenna": "Fehler: keine Antenne",
+          "no_lnb": "Fehler: kein LNB"
+        }
+      },
+      "voltage": {
+        "name": "Batteriespannung"
+      }
+    },
+    "select": {
+      "satellite": {
+        "name": "Satellit"
+      }
+    },
+    "button": {
+      "deploy": {
+        "name": "Ausfahren"
+      },
+      "retract": {
+        "name": "Einfahren"
+      }
+    }
+  },
+  "exceptions": {
+    "no_reaction": {
+      "message": "Die Antenne hat auf den Befehl nicht reagiert"
+    },
+    "not_sent": {
+      "message": "Der Befehl konnte nicht gesendet werden: {error}"
+    },
+    "out_of_range": {
+      "message": "Die Antenne ist nicht in Reichweite"
+    },
+    "unreachable": {
+      "message": "Die Antenne ist nicht erreichbar: {error}"
+    }
+  }
+}

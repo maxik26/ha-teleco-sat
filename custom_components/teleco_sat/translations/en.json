@@ -1,0 +1,86 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "address": "Device"
+        }
+      },
+      "confirm": {
+        "title": "Pair the satellite antenna",
+        "description": "Home Assistant has to be paired with the antenna once.\n\n1. Close the Teleco app on all phones.\n2. Go to the control unit of the antenna, or to the Teleco TV.\n3. Confirm here. You then have 3 minutes to allow pairing.\n\nThe dish does not move."
+      },
+      "pairing_failed": {
+        "title": "Pairing did not work",
+        "description": "The antenna did not accept the pairing.\n\n- Is the Teleco app closed on all phones?\n- Is the Home Assistant machine close enough to the control unit?\n- Are four devices already paired with the antenna? According to the manual, that is the maximum.\n\nConfirm to try again."
+      }
+    },
+    "progress": {
+      "pair": "**Now allow pairing on the antenna:**\n\n- press the **BLUETOOTH** button on the control unit briefly\n- or switch on **Teleco BT** in the satellite antenna settings of the Teleco TV\n\nThis continues by itself as soon as it has worked."
+    },
+    "abort": {
+      "already_configured": "The antenna is already configured.",
+      "no_devices_found": "No Teleco antenna found."
+    }
+  },
+  "device": {
+    "antenna": {
+      "name": "Satellite antenna"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "unknown_state": "Unknown",
+          "ready": "Ready",
+          "retracting": "Retracting",
+          "selecting": "Selecting satellite",
+          "searching": "Searching",
+          "found": "Satellite found",
+          "not_found": "Satellite not found",
+          "rotation_error": "Rotation error",
+          "elevation_error": "Elevation error",
+          "error": "Error",
+          "retracted": "Retracted",
+          "manual": "Manual mode",
+          "alarm": "Alarm",
+          "standby": "Standby",
+          "no_antenna": "Error: no antenna",
+          "no_lnb": "Error: no LNB"
+        }
+      },
+      "voltage": {
+        "name": "Battery voltage"
+      }
+    },
+    "select": {
+      "satellite": {
+        "name": "Satellite"
+      }
+    },
+    "button": {
+      "deploy": {
+        "name": "Deploy"
+      },
+      "retract": {
+        "name": "Retract"
+      }
+    }
+  },
+  "exceptions": {
+    "no_reaction": {
+      "message": "The antenna did not react to the command"
+    },
+    "not_sent": {
+      "message": "The command could not be sent: {error}"
+    },
+    "out_of_range": {
+      "message": "The antenna is out of range"
+    },
+    "unreachable": {
+      "message": "The antenna cannot be reached: {error}"
+    }
+  }
+}
