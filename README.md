@@ -109,7 +109,9 @@ Der Status wird alle 5 Minuten abgefragt, während einer Fahrt laufend. Wenn du 
 
 ## Karte fürs Dashboard
 
-So bekommst du alles auf eine Karte, mit einer Sicherheitsfrage vor dem Ausfahren:
+So bekommst du alles auf eine Karte, mit einer Sicherheitsfrage vor dem Ausfahren. Das sieht etwa so aus:
+
+<img src="docs/images/dashboard-card.png" alt="Karte mit Status, Batteriespannung, Auswahl des Satelliten und den Knöpfen Ausfahren und Einfahren" width="504">
 
 1. Öffne dein Dashboard und klick oben rechts auf den Stift.
 2. Klick auf **Karte hinzufügen** und wähle ganz unten **Manuell**.
@@ -118,38 +120,48 @@ So bekommst du alles auf eine Karte, mit einer Sicherheitsfrage vor dem Ausfahre
 ```yaml
 type: vertical-stack
 cards:
-  - type: tile
-    entity: sensor.sat_antenna_status
-    name: Sat-Antenne
-  - type: tile
-    entity: select.sat_antenna_satellite
-    name: Satellit
-    features:
-      - type: select-options
+  - type: heading
+    heading: Sat-Antenne
+    icon: mdi:satellite-uplink
   - type: horizontal-stack
     cards:
       - type: tile
-        entity: button.sat_antenna_deploy
-        name: Ausfahren
-        hide_state: true
-        tap_action: &ausfahren
-          action: perform-action
-          perform_action: button.press
-          target:
-            entity_id: button.sat_antenna_deploy
-          confirmation:
-            text: Steht das Wohnmobil und ist über der Schüssel alles frei?
-        icon_tap_action: *ausfahren
+        entity: sensor.sat_antenna_status
+        name: Status
       - type: tile
-        entity: button.sat_antenna_retract
-        name: Einfahren
-        hide_state: true
-        tap_action: &einfahren
-          action: perform-action
-          perform_action: button.press
-          target:
-            entity_id: button.sat_antenna_retract
-        icon_tap_action: *einfahren
+        entity: sensor.sat_antenna_voltage
+        name: Batteriespannung
+  - type: horizontal-stack
+    cards:
+      - type: tile
+        entity: select.sat_antenna_satellite
+        name: Satellit
+        features:
+          - type: select-options
+      - type: vertical-stack
+        cards:
+          - type: tile
+            entity: button.sat_antenna_deploy
+            name: Ausfahren
+            hide_state: true
+            tap_action: &ausfahren
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sat_antenna_deploy
+              confirmation:
+                text: Steht das Wohnmobil und ist über der Schüssel alles frei?
+            icon_tap_action: *ausfahren
+          - type: tile
+            entity: button.sat_antenna_retract
+            name: Einfahren
+            hide_state: true
+            tap_action: &einfahren
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sat_antenna_retract
+            icon_tap_action: *einfahren
 ```
 
 ## Wenn etwas nicht klappt

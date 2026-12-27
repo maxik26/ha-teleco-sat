@@ -109,7 +109,9 @@ The status is read every 5 minutes, and continuously while the dish moves. If yo
 
 ## Dashboard card
 
-This puts everything on one card, with a safety question before the dish is deployed:
+This puts everything on one card, with a safety question before the dish is deployed. It looks roughly like this (shown in German):
+
+<img src="docs/images/dashboard-card.png" alt="Card with status, battery voltage, choice of satellite and the buttons for deploying and retracting" width="504">
 
 1. Open your dashboard and click the pencil at the top right.
 2. Click **Add card** and choose **Manual** at the very bottom.
@@ -118,38 +120,48 @@ This puts everything on one card, with a safety question before the dish is depl
 ```yaml
 type: vertical-stack
 cards:
-  - type: tile
-    entity: sensor.sat_antenna_status
-    name: Satellite antenna
-  - type: tile
-    entity: select.sat_antenna_satellite
-    name: Satellite
-    features:
-      - type: select-options
+  - type: heading
+    heading: Satellite antenna
+    icon: mdi:satellite-uplink
   - type: horizontal-stack
     cards:
       - type: tile
-        entity: button.sat_antenna_deploy
-        name: Deploy
-        hide_state: true
-        tap_action: &deploy
-          action: perform-action
-          perform_action: button.press
-          target:
-            entity_id: button.sat_antenna_deploy
-          confirmation:
-            text: Is the vehicle parked and is there enough space above the dish?
-        icon_tap_action: *deploy
+        entity: sensor.sat_antenna_status
+        name: Status
       - type: tile
-        entity: button.sat_antenna_retract
-        name: Retract
-        hide_state: true
-        tap_action: &retract
-          action: perform-action
-          perform_action: button.press
-          target:
-            entity_id: button.sat_antenna_retract
-        icon_tap_action: *retract
+        entity: sensor.sat_antenna_voltage
+        name: Battery voltage
+  - type: horizontal-stack
+    cards:
+      - type: tile
+        entity: select.sat_antenna_satellite
+        name: Satellite
+        features:
+          - type: select-options
+      - type: vertical-stack
+        cards:
+          - type: tile
+            entity: button.sat_antenna_deploy
+            name: Deploy
+            hide_state: true
+            tap_action: &deploy
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sat_antenna_deploy
+              confirmation:
+                text: Is the vehicle parked and is there enough space above the dish?
+            icon_tap_action: *deploy
+          - type: tile
+            entity: button.sat_antenna_retract
+            name: Retract
+            hide_state: true
+            tap_action: &retract
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sat_antenna_retract
+            icon_tap_action: *retract
 ```
 
 ## Troubleshooting
